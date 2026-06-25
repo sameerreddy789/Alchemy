@@ -1,0 +1,13 @@
+require_human_approval: true
+min_wer_improvement_over_baseline: 5.0
+min_mos_score: 3.5
+min_speaker_similarity: 0.80
+required_eval_languages: [hi, te, ta]
+required_artifacts:
+  - model_weights
+  - config_json
+  - inference_script
+  - model_card
+  - evaluation_report
+  - audio_samples
+version_format: "v{major}.{minor}.{eval_hash[:6]}"

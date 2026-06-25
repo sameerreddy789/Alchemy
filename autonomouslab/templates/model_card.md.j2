@@ -1,0 +1,63 @@
+---
+language: {{ languages }}
+license: apache-2.0
+tags:
+- tts
+- indic
+- fine-tuned
+- voice-synthesis
+base_model: {{ base_model }}
+model_creator: AutonomousLab
+---
+
+# {{ model_name }}
+
+## Model Description
+This model is a fine-tuned version of {{ base_model }} for {{ languages | join(', ') }} text-to-speech. It has been trained autonomously using the AutonomousLab R&D Pipeline.
+
+- **Base Model:** [{{ base_model }}](https://huggingface.co/{{ base_model }})
+- **Languages Supported:** {{ languages | join(', ') }}
+- **Campaign ID:** `{{ campaign_id }}`
+- **Publish Date:** {{ publish_date }}
+
+## Intended Use
+{{ intended_use | default("This model is developed for research in Indian languages speech synthesis and content creation. It is intended to produce high-quality speech outputs from text input.") }}
+
+## Training Details
+- **Training Epochs:** {{ training_details.epochs | default("N/A") }}
+- **Batch Size:** {{ training_details.batch_size | default("N/A") }}
+- **Learning Rate:** {{ training_details.learning_rate | default("N/A") }}
+- **GPU Type:** {{ training_details.gpu_type | default("N/A") }}
+- **Training Duration:** {{ training_details.training_hours | default("N/A") }} hours
+- **Datasets Used:**
+{% for dataset in datasets %}  - {{ dataset }}
+{% endfor %}
+
+## Evaluation Results
+The model was evaluated on test sets corresponding to the target languages. The results are summarized below:
+
+| Language | WER (Word Error Rate) ↓ | MOS (Mean Opinion Score Proxy) ↑ | Speaker Similarity ↑ |
+|----------|-------------------------|-----------------------------------|----------------------|
+{% for lang, m in metrics.items() %}| {{ lang }} | {{ m.wer | default("N/A") }} | {{ m.mos | default("N/A") }} | {{ m.speaker_sim | default("N/A") }} |
+{% endfor %}
+
+## Usage
+You can run inference using the following python snippet:
+
+```python
+# Save the model and run: python inference.py --text "your text here" --language "{{ languages[0] }}"
+from inference import synthesize
+
+wav_path = synthesize(
+    text="Your text to synthesize.",
+    language="{{ languages[0] }}",
+    output="output.wav"
+)
+print(f"Speech saved to {wav_path}")
+```
+
+## Limitations and Biases
+{{ limitations | default("The generated speech may contain artifacts or mispronounce words, particularly for low-frequency vocabulary or codeswitched text. It should not be used to mimic real individuals without authorization.") }}
+
+## Citation
+If you use this model in your research, please cite the base model repository and credit the AutonomousLab R&D framework.

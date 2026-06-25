@@ -1,0 +1,14 @@
+max_concurrent_campaigns: 2
+gpu_allocation_strategy: partitioned
+partitioning:
+  max_pods_per_campaign: 2
+  shared_gpu_pool: 4
+  priority_override_threshold: 0.8
+priority_levels:
+  critical: 100
+  normal: 50
+  background: 10
+conflict_resolution:
+  gpu_contention: queue
+  storage_contention: shared_nfs
+  budget_contention: independent

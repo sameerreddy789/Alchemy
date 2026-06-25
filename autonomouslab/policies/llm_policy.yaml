@@ -1,0 +1,13 @@
+primary_model: claude-sonnet-4-20250514
+fallback_chain:
+  - model: claude-haiku-4-20250514
+    max_retries: 3
+  - model: gemini/gemini-2.5-flash
+    max_retries: 3
+  - model: ollama/llama3.2
+    max_retries: 1
+retry_on_error: 3
+retry_backoff_seconds: [5, 30, 120]
+structured_output_validation: strict
+on_all_providers_unavailable: pause_exploration
+max_llm_cost_per_campaign: 50

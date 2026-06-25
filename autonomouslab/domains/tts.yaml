@@ -1,0 +1,26 @@
+domain: tts
+display_name: "Text-to-Speech"
+base_models:
+  - IndexTTS2
+  - VITS
+  - Coqui-TTS
+eval_metrics:
+  primary: wer
+  secondary: [mos_proxy, speaker_similarity, rtf]
+training_defaults:
+  epochs: 10
+  batch_size: 8
+  learning_rate: 1e-4
+  fp16: true
+preprocessing:
+  sample_rate: 24000
+  mono: true
+  snr_threshold_db: 20
+  min_duration_sec: 1.0
+  max_duration_sec: 15.0
+gradio_template: tts_demo
+gradio_components:
+  - language_selector
+  - text_input
+  - audio_output
+  - speaker_selector

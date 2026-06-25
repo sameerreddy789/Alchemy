@@ -1,0 +1,13 @@
+approved_datasets:
+  - ai4bharat/indic-tts-coqui
+  - ai4bharat/Shrutilipi
+  - ai4bharat/kathbath
+  - openslr/indic_tts_*
+  - custom_internal
+forbidden_licenses: [CC-BY-NC, CC-BY-ND]
+require_license_verification: true
+no_pii_in_training_data: true
+max_dataset_age_years: 5
+min_audio_snr_db: 20
+min_audio_duration_sec: 1.0
+max_audio_duration_sec: 15.0

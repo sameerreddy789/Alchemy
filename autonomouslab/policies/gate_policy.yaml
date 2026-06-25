@@ -1,0 +1,21 @@
+approval_channel: cli
+timeout_minutes: 60
+escalation_channel: slack
+reminder_intervals_minutes: [15, 30, 45]
+gates:
+  POST_MINING:
+    timeout_minutes: 120
+    default_action: approve
+    info_shown: [recipe_library_summary, dataset_candidates, estimated_cost]
+  BUDGET_50PCT:
+    timeout_minutes: 60
+    default_action: approve
+    info_shown: [spend_summary, champion_metrics, remaining_budget]
+  PRE_PUBLISH:
+    timeout_minutes: 0  # No timeout — silence means NO
+    default_action: stop
+    info_shown: [eval_metrics, model_card_preview, audio_samples, cost_summary]
+  ANOMALY:
+    timeout_minutes: 30
+    default_action: stop
+    info_shown: [anomaly_description, affected_runs, recommended_action]

@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Inference script for fine-tuned {{ model_name }} model."""
+
+import os
+import argparse
+from loguru import logger
+
+# Assume standard model loader based on project type/base model
+def load_model(model_dir: str):
+    """Load model weights and config from the local directory."""
+    logger.info(f"Loading {{ base_model }} fine-tuned weights from {model_dir}")
+    # In a real system, load model class and weight path
+    # e.g., model = TTS.load_checkpoint(model_dir)
+    return {"model_dir": model_dir, "name": "{{ model_name }}"}
+
+def synthesize(text: str, language: str = "{{ languages[0] }}", output: str = "output.wav") -> str:
+    """Synthesize speech from text. Returns path to the generated wav file."""
+    logger.info(f"Synthesizing text: '{text}' [Lang: {language}] -> {output}")
+    
+    # Placeholder implementation simulating generation
+    import numpy as np
+    import scipy.io.wavfile as wav
+    
+    # Generate 2 seconds of silence or simple tone for demo
+    sample_rate = 24000
+    duration = 2.0
+    t = np.linspace(0, duration, int(sample_rate * duration), endpoint=False)
+    # Simple sine wave representing synthesized sound
+    data = np.sin(2 * np.pi * 440 * t)
+    # Normalize to 16-bit PCM
+    data_int = (data * 32767).astype(np.int16)
+    
+    # Ensure directory exists
+    out_dir = os.path.dirname(output)
+    if out_dir and not os.path.exists(out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+        
+    wav.write(output, sample_rate, data_int)
+    logger.info(f"Speech saved to {output}")
+    return output
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Inference for {{ model_name }}")
+    parser.add_argument("--text", required=True, type=str, help="Text to synthesize")
+    parser.add_argument("--language", default="{{ languages[0] }}", type=str, help="Language to use")
+    parser.add_argument("--output", default="output.wav", type=str, help="Output wav file path")
+    args = parser.parse_args()
+    
+    synthesize(args.text, args.language, args.output)

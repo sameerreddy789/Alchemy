@@ -1,0 +1,40 @@
+import gradio as gr
+from inference import synthesize
+
+SAFETY_NOTICE = """⚠️ **Safety & Ethics Notice:** This model is designed for research and legitimate content creation. 
+Do not attempt to impersonate real individuals without their explicit consent. 
+All generated audio is AI-synthesized."""
+
+def build_demo():
+    with gr.Blocks(title="{{ model_name }} — Gradio Demo") as demo:
+        gr.Markdown(f"# {{ model_name }}")
+        gr.Markdown(SAFETY_NOTICE)
+        
+        with gr.Row():
+            with gr.Column():
+                language = gr.Dropdown(
+                    choices={{ languages }}, 
+                    value="{{ languages[0] }}", 
+                    label="Target Language"
+                )
+                text_input = gr.Textbox(
+                    lines=3, 
+                    placeholder="Enter text to synthesize...", 
+                    label="Text Input"
+                )
+                generate_btn = gr.Button("Generate Speech", variant="primary")
+            
+            with gr.Column():
+                audio_output = gr.Audio(label="Generated Audio", type="filepath")
+                
+        generate_btn.click(
+            fn=synthesize,
+            inputs=[text_input, language],
+            outputs=audio_output
+        )
+        
+    return demo
+
+if __name__ == "__main__":
+    demo = build_demo()
+    demo.launch()

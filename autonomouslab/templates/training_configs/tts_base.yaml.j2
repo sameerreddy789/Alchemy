@@ -1,0 +1,26 @@
+# Training config for {{ model_name }}
+model:
+  name: {{ base_model }}
+  type: tts
+  
+training:
+  epochs: {{ epochs | default(10) }}
+  batch_size: {{ batch_size | default(8) }}
+  learning_rate: {{ learning_rate | default(1e-4) }}
+  warmup_steps: {{ warmup_steps | default(500) }}
+  gradient_accumulation: {{ grad_accum | default(4) }}
+  fp16: true
+  
+data:
+  dataset: {{ dataset }}
+  language: {{ language }}
+  sample_rate: 24000
+  max_duration_sec: 15.0
+  
+checkpointing:
+  save_every_n_steps: 1000
+  keep_top_k: 3
+  
+logging:
+  wandb_project: autonomouslab
+  log_every_n_steps: 50

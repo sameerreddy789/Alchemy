@@ -1,0 +1,7 @@
+convergence_threshold_pct: 1.0
+convergence_window_gpu_hours: 6
+min_teams_explored: 2
+min_completed_runs: 3
+max_concurrent_tracks: 5
+burn_in_runs: 3
+emergency_stop_budget_pct: 80

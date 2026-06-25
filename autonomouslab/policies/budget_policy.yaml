@@ -1,0 +1,13 @@
+max_gpu_hours: 100
+max_dollar_spend: 400
+alert_at_percent: 50
+allowed_instance_types:
+  prototype: ["RTX 3090", "RTX 4090"]
+  standard: ["A5000", "A100 PCIe 40GB"]
+  large: ["A100 SXM 80GB", "H100 PCIe"]
+max_concurrent_pods: 4
+preferred_cloud: runpod
+fallback_cloud: modal
+spot_for_exploration: true
+auto_terminate_on_breach: true
+checkpoint_retention: 3

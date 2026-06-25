@@ -1,0 +1,28 @@
+# Template for creating new domain profiles in AutonomousLab.
+# Copy this to domain_name.yaml and customize.
+
+domain: "domain_name"           # unique identifier (e.g. video_generation)
+display_name: "Display Name"    # human-readable title
+base_models:
+  - "ModelModel1"               # list of approved base model repositories or tags
+  
+eval_metrics:
+  primary: "metric_name"        # the primary evaluation metric used for champion sorting (e.g. loss, wer)
+  secondary:                    # list of other tracked metrics
+    - "metric2"
+    - "metric3"
+    
+training_defaults:
+  epochs: 10
+  batch_size: 4
+  learning_rate: 0.0001
+  fp16: true
+  
+preprocessing:
+  sample_rate: 16000
+  # Add other preprocessing defaults here
+  
+gradio_template: "gradio_template_name"
+gradio_components:
+  - "input_component_1"
+  - "output_component_1"
